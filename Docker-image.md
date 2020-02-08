@@ -48,3 +48,11 @@ docker save -o ubuntu_14.04.tar ubuntu:14.04
 docker load -i ubuntu_14.04.tar -- 저장된 이미지를 다시 로드
 ```
 
+* 도커 이미지 올리기
+  * 이미지 이름의 접두어는 이미지가 저징되는 저징소 이름으로 설정합니다. 즉, 특정 이름의 저징소에 이미지를 올리려면 저징소 이름(시응자의 이름)을 이미지 앞에 접 두어로 추가해야 합니다.
+  * docker tag 명령어를 시용하면 이미지의 이름을 추기할 수 있습니다. tag 명령어의 형식은 ‘dockel tag[기존의이미지이륌[새롭게생성될이미지이륌'으
+```sh
+docker run -it --name comit_container1 ubuntu:14.04 -- ubuntu로 commit_container1 을 생성함 오타,..
+docker commit comit_container1 my-image-name:0.0 -- my-image-name:0.0 으로 이미지 커밋
+docker tag my-image-name:0.0 imjehoon/my-image-name:0.0
+```
