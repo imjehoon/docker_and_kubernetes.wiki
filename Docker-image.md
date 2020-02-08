@@ -1,0 +1,41 @@
+### 도커 이미지 명령어 및 설명 
+
+* 도커 허브에 ubuntu 라는 이미지가 어떤게 있는지 찾는 명령어
+```shell
+docker search ubuntu
+```
+
+* 도커 이미지 생성
+```sh
+docker commit \
+-a "imjehoon" -m "my first commit" \
+commit_test \
+commit_test:first
+
+-- -a:커밋 작성자, -m: 메시지, commit_test:first(tag)
+-- docker commit [OPTION5] CONTAINER [REPO51TORY[8TAG]]
+```
+
+* 위에서 생성된 이미지로 새로운 이미지 생성 ( 근데 왜 얘는 docker images 로 하면 안나오지? 음...런만 하는거라 그런가?
+```sh
+docker run -i -t --name commit_test2 commit_test:first
+```
+
+* 도커 이미지에 대해 좀 더 상세한 내용을 알고 싶을 경우
+  * 두개 명령어 실행시 Layers 부분을 보면 first 보다 second가 한줄 더 많은 것을 알 수 있다. ( 한번 더 수정 되었기 때문이다. )
+```sh
+docker inspect commit_test:first
+docker inspect commit_test:second
+```
+
+* 도커 이미지에 대한 커밋 히스토리
+```sh
+docker history commit_test:second
+```
+
+* 도커 이미지 삭제
+  * 명령어 실행시 오류 발생이유   
+    컨테이너가 사용 중 인 이미지를 docker rmi 로강제로스쩌l하면이미지의이름이(none)으로변경 되며, 이러한 이미지들을 댕글링(dangling) 이미지라고 합니댜 댕글링 이미지는 docker images -f dangling=true 명령어를 사용해 별도로 확인할 수 있습니다.
+```sh
+docker rmi commit_test:first
+```
