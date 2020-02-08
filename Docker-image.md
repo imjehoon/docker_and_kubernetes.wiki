@@ -35,7 +35,16 @@ docker history commit_test:second
 
 * 도커 이미지 삭제
   * 명령어 실행시 오류 발생이유   
-    컨테이너가 사용 중 인 이미지를 docker rmi 로강제로스쩌l하면이미지의이름이(none)으로변경 되며, 이러한 이미지들을 댕글링(dangling) 이미지라고 합니댜 댕글링 이미지는 docker images -f dangling=true 명령어를 사용해 별도로 확인할 수 있습니다.
+    컨테이너가 사용 중 인 이미지를 docker rmi 로강제로스쩌l하면이미지의이름이(none)으로변경 되며, 이러한 이미지들을 댕글링(dangling) 이미지라고 합니댜 댕글링 이미지는 docker images -f dangling=true 명령어를 사용해 별도로 확인할 수 있습니다.   
+Untagged: commit_test:first -> 부여된 이름만 삭제 하겠다.
 ```sh
 docker rmi commit_test:first
 ```
+
+* 이미지 추출
+  * -o 추출될 파일명
+```sh
+docker save -o ubuntu_14.04.tar ubuntu:14.04
+docker load -i ubuntu_14.04.tar -- 저장된 이미지를 다시 로드
+```
+
