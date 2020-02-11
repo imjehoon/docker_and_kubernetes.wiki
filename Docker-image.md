@@ -12,8 +12,8 @@ docker commit \
 commit_test \
 commit_test:first
 
--- -a:커밋 작성자, -m: 메시지, commit_test:first(tag)
--- docker commit [OPTION5] CONTAINER [REPO51TORY[8TAG]]
+# -a:커밋 작성자, -m: 메시지, commit_test:first(tag)
+# docker commit [OPTION5] CONTAINER [REPO51TORY[8TAG]]
 ```
 
 * 위에서 생성된 이미지로 새로운 이미지 생성 ( 근데 왜 얘는 docker images 로 하면 안나오지? 음...런만 하는거라 그런가?
@@ -45,21 +45,29 @@ docker rmi commit_test:first
   * -o 추출될 파일명
 ```sh
 docker save -o ubuntu_14.04.tar ubuntu:14.04
-docker load -i ubuntu_14.04.tar -- 저장된 이미지를 다시 로드
+
+# 저장된 이미지를 다시 로드
+docker load -i ubuntu_14.04.tar 
 ```
 
 * 도커 이미지 올리기
   * 이미지 이름의 접두어는 이미지가 저징되는 저징소 이름으로 설정합니다. 즉, 특정 이름의 저징소에 이미지를 올리려면 저징소 이름(시응자의 이름)을 이미지 앞에 접 두어로 추가해야 합니다.
   * docker tag 명령어를 시용하면 이미지의 이름을 추기할 수 있습니다. tag 명령어의 형식은 ‘dockel tag[기존의이미지이륌[새롭게생성될이미지이륌'으
 ```sh
-docker run -it --name comit_container1 ubuntu:14.04 -- ubuntu로 commit_container1 을 생성함 오타,..
-docker commit comit_container1 my-image-name:0.0 -- my-image-name:0.0 으로 이미지 커밋
+# ubuntu로 commit_container1 을 생성함 오타
+docker run -it --name comit_container1 ubuntu:14.04 
+
+# my-image-name:0.0 으로 이미지 커밋
+docker commit comit_container1 my-image-name:0.0 
 docker tag my-image-name:0.0 imjehoon/my-image-name:0.0
 docker push imjehoon/my-image-name:0.0
 
 -- 팀 저장소 생성후 이미지 올리기
-docker tag my-image-name:0.0 jhlab/my-image-name:0.0  // my-image-name:0.0 에 jhlab/my-image-name:0.0 이라는 태그를 단다
-docker push jhlab/my-image-name:0.0 // push하면 태그로 알아서 repository에 올라가네요 -> 이미지 저장소 자체를 private로 설정 안하면 모든 사람이 읽기 권한을 가짐.( 쓰기는 아닌듯)
+# my-image-name:0.0 에 jhlab/my-image-name:0.0 이라는 태그를 단다
+docker tag my-image-name:0.0 jhlab/my-image-name:0.0  
+
+# push하면 태그로 알아서 repository에 올라가네요 -> 이미지 저장소 자체를 private로 설정 안하면 모든 사람이 읽기 권한을 가짐.( 쓰기는 아닌듯)
+docker push jhlab/my-image-name:0.0 
 ```
 
 * 웹훅 추가
@@ -77,15 +85,15 @@ curl localhost:5000/v2/
 
 docker tag my-image-name:0.0 172.30.1.36:5000/my-image-name:0.0
 docker push 172.30.1.36:5000/my-image-name:0.0
-### error발생
+# error발생
 The push refers to repository [172.30.1.36:5000/my-image-name]
 Get https://172.30.1.36:5000/v2/: http: server gave HTTP response to HTTPS client
-기본적으로 도커 데몬은 HTTPS를 시용하지 않은 레지스트리 컨테이너에 접근히지 못하도록 설정 아래처럼 docker 설정에서 자기 ip 등록해주면됨
+# 기본적으로 도커 데몬은 HTTPS를 시용하지 않은 레지스트리 컨테이너에 접근히지 못하도록 설정 아래처럼 docker 설정에서 자기 ip 등록해주면됨
 
 docker push 172.30.1.36:5000/my-image-name:0.0
 docker pull 172.30.1.36:5000/my-image-name:0.0
 
--- 레지스트리 삭제 삭제 할 때 불륨도 함께 삭제하고 싶다면 docker rm 명령어에 --volumes옵션을 추가합니다.
+# 레지스트리 삭제 삭제 할 때 불륨도 함께 삭제하고 싶다면 docker rm 명령어에 --volumes옵션을 추가합니다.
 docker rm --volumes myregistry
 
 ```
