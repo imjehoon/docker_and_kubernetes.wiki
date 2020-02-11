@@ -64,3 +64,22 @@ docker push jhlab/my-image-name:0.0 // push하면 태그로 알아서 repository
 
 * 웹훅 추가
   *  저징소에 추가된 새로운 이미지를 각서버에 배포하는 애플리케이션을 작성할때 유용하게 활용할 수 있습니다.
+
+* 사설 repository
+  * 도커에서 공식적으로 제공하는 레지스트리 컨테이너
+  * --restart 옵션은 컨테이너가 종료됐을때 재시작에 대한 정책
+```sh
+docker run -d --name myregistry \
+> -p 5000:5000 \
+> --restart=always \
+> registry:2.6
+curl localhost:5000/v2/
+
+docker tag my-image-name:0.0 172.30.1.36:5000/my-image-name:0.0
+docker push 172.30.1.36:5000/my-image-name:0.0
+### error발생
+The push refers to repository [172.30.1.36:5000/my-image-name]
+Get https://172.30.1.36:5000/v2/: http: server gave HTTP response to HTTPS client
+기본적으로 도커 데몬은 HTTPS를 시용하지 않은 레지스트리 컨테이너에 접근히지 못하도록 설정 
+
+```
