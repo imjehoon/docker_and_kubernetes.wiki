@@ -80,6 +80,13 @@ docker push 172.30.1.36:5000/my-image-name:0.0
 ### error발생
 The push refers to repository [172.30.1.36:5000/my-image-name]
 Get https://172.30.1.36:5000/v2/: http: server gave HTTP response to HTTPS client
-기본적으로 도커 데몬은 HTTPS를 시용하지 않은 레지스트리 컨테이너에 접근히지 못하도록 설정 
+기본적으로 도커 데몬은 HTTPS를 시용하지 않은 레지스트리 컨테이너에 접근히지 못하도록 설정 아래처럼 docker 설정에서 자기 ip 등록해주면됨
+
+docker push 172.30.1.36:5000/my-image-name:0.0
+docker pull 172.30.1.36:5000/my-image-name:0.0
+
+-- 레지스트리 삭제 삭제 할 때 불륨도 함께 삭제하고 싶다면 docker rm 명령어에 --volumes옵션을 추가합니다.
+docker rm --volumes myregistry
 
 ```
+![스크린샷 2020-02-11 오후 10 19 17](https://user-images.githubusercontent.com/6602020/74240375-3104a600-4d1d-11ea-9898-5e4bdbfe3084.png)
