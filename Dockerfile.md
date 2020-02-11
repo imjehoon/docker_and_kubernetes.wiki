@@ -50,3 +50,44 @@ docker port myserver
 # 해당 라벨이 붙은 이미지만 출력
 docker images --filter "label=purpose=practice"
 ```
+
+### 이미지 빌드
+1.빌드 컨텍스트를 읽음 - 컨텍스트는 하위 폴더도 포함되게 되므로 불필요한 빌드 파일이 포함되면 대 재앙, .dockerignore라는 파일을 작성하면 빌드시 제외 가능
+  - ADD, RUN등의 명령어가 실행될때마다 새로운 컨테이너가 하나씩 생성되며 이를 이미지로 커밋 계속 레이어를 덮어 쓰는 구조.
+  - Removing intermediate container bc37⊂d63ebe3 중간에 생성된 이미지를 삭제 한다는 로그!
+
+### 캐시를 이용한 빌드
+  - git 같이 내부 저장소 파일이 바뀔 경우 캐시를 안타게 하려면 --no-cache 옵션을 추가함
+    - docker build --no-cache -t mybuild:0.0 .
+  - 캐시 수동 지정 가능 eg) 도커허브 nginx 공식 저장소에서 nginx:latest 빌드시 일부만 변경된 경우
+    - docker build --cache-from nginx -t my_extend_nginx:0.0 .
+```sh
+vi Dockerfile2 
+
+FROM ubuntu:14.04
+MAINTAINER imjehoon
+LABEL "purpose"="practice"
+RUN apt-get update
+
+# -f or -file 옵션으로 Dockerfile 이름 지정 가능
+docker build -f Dockerfile2 -t mycache:0.0 ./
+
+Sending build context to Docker daemon  4.096kB
+Step 1/4 : FROM ubuntu:14.04
+ ---> 6e4f1fe62ff1
+Step 2/4 : MAINTAINER imjehoon
+ ---> Using cache
+ ---> 050a156e211b
+Step 3/4 : LABEL "purpose"="practice"
+ ---> Using cache
+ ---> 90b69867d112
+Step 4/4 : RUN apt-get update
+ ---> Using cache
+ ---> 65b802f87e81
+Successfully built 65b802f87e81
+Successfully tagged mycache:0.0
+
+```
+
+### 멀티 스테이지 빌드
+  - 
