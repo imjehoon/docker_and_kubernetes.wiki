@@ -12,10 +12,35 @@
   - RUN ["실행 가능 파일", "명령줄 인자1", "명령줄 인자2", ...]
 - ADD: 파일을 이미지에 추가. 추가하는 파일은 Dockerfile이 위치한 디렉터리인 context에서 가져옴
   - ADD test.html /var/www/html test.html을 /var/www/html 디렉터리에 추가
-  
   - ADD 명령어는 JSON 배열의 형태 ["추가할 파일 이름",..., "컨테이너에 추가될 위치"] 추가할 파일명은 여러개 지정 가능, 배열의 마지막 원소가 컨테이너에 추가될 위치
-- WORKDIR: 명령어를 실행할 디렉터리
-. 배시 셸에서 cd 명령어를 입력하는 것과 같은 기능
+- ENV: 환경 변수를 지정 할 수 있다.
+```sh
+vi Dockerfile3
+
+FROM ubuntu:14.04
+ENV test /home
+WORKDIR $test
+RUN touch $test/mytouchfile
+
+docker build -f Dockerfile3 -t myenv:0.0 ./
+
+# 에러나는디요
+docker run -it --name myenv:0.0 /bin/bash
+docker: invalid reference format.
+
+docker run -i -t myenv:0.0
+
+# -e옵션으로 변수 오버라이드 가능
+docker run -i -t --name env_test_override \
+-e test=myvalue \
+myenv:0.0
+```
+- VOLUME: 빌드된 이미지로 컨테이너를 생성했을때 호스트와 공유할 컨테이너 내부의 디렉터리 설정
+  - ["home/dir", "home/dir2"] 처럼 여러개 사용 가능 home/dir home/dir2도 사용 가능
+```sh
+```
+  
+- WORKDIR: 명령어를 실행할 디렉터리, 배시 셸에서 cd 명령어를 입력하는 것과 같은 기능
   - WORKDIR /var WORKDIR www/html == WORKDIR /var/www/html
 - EXPOSE: Dockerfile의 빌드로 생성된 이미지에서 노출할 포트를 설정, 반드시 이 포트가 호스트의 포트와 바인딩 된느 것은 아니며, 단지 컨테이너의 80번 포트를 사용하는걸 나타냄
 - CMD: 컨테이너가 시작될 때마다 실행할 명령어, Dockerfile에서 한번만 사용 가능
