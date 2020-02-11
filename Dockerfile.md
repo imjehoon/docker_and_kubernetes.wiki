@@ -117,3 +117,19 @@ Successfully tagged mycache:0.0
 ### 멀티 스테이지 빌드 (Multi-state build)
   - 17.05이상 버전에서 이미지의 크기를 줄위이 위한 빌드
   - 하나의 Dockerfile 안에 여러개의 FROM 이미지를 정의 빌드 완료시 생성될 이미지 크기를 줄이는 역활
+
+### Dockerfile 빌드 주의점
+```sh
+# 실제 100mb 크키 파일을 삭제해도 이전 레이어가 남아있기 때문에 크키가 우분투보다 100mb 크다!!
+FROM ubuntu:14.04
+RUN mkdir /test
+RUN fallocate -l 100m /test/dummy
+RUN rm /test/dummy
+
+## and로 명령어를 묶어서 실행하면 위와 같은 케이스를 피할 수 있다.
+ROM ubuntu:14.04
+RUN mkdir /test && \
+fallocate -l 100m /test/dummy && \
+rm /test/dummy
+```
+
