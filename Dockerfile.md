@@ -1,0 +1,52 @@
+### Dockerfile
+* 직접 컨테이너를 생성하고 이미지로 커밋해야 하는 번거로움을 덜 수 있을뿐더러 깃과 같은 개발 도구를 통해 애플리케이션의 빌드 및 배포 자동화 가능.
+* Dockerfile은 empty 디렉터리에 저장하는게 좋아 -
+* 한 줄이 하나의 명령어가 되고, 명령어(Instruction)를 명시한 뒤에 옵션을 추가하는 방식 (대소문자 상관없지만 일반적으로 대문자로 표기) 
+
+### 명령어
+- FROM: 생성할 이미지의 베이스가 될 이미지 반드시 한번 이상 입력, 사용하려는 이미지가 도커에 없다면 자동으로 pull
+- MAINTAINER: 이미지를 생성한 개발자 정보 일반적으로 이메일 등, 도커 1.13.0버전 이후로 사용안하고 LABEL maintainer "imjehoon" 이런식으로 사용
+- LABEL: 이미지에 메타데이터 "키:값" 형태 docker inspect 명령어로 이미지 정보 확인 가능
+- RUN: 이미지를 만들기 위해 컨테이너 내부에서 명령 실행, 이미지 빌드시 별도의 입력을 받아야 하는 RUN이 있다면 build는 이를 오류로 간주하고 빌드 종료
+  - RUN ["/bin/bash", "echo hello >> test2.html"] /bin/bash 셸을 이용해서 명령어를 실행 
+  - RUN ["실행 가능 파일", "명령줄 인자1", "명령줄 인자2", ...]
+- ADD: 파일을 이미지에 추가. 추가하는 파일은 Dockerfile이 위치한 디렉터리인 context에서 가져옴
+  - ADD test.html /var/www/html test.html을 /var/www/html 디렉터리에 추가
+  
+  - ADD 명령어는 JSON 배열의 형태 ["추가할 파일 이름",..., "컨테이너에 추가될 위치"] 추가할 파일명은 여러개 지정 가능, 배열의 마지막 원소가 컨테이너에 추가될 위치
+- WORKDIR: 명령어를 실행할 디렉터리
+. 배시 셸에서 cd 명령어를 입력하는 것과 같은 기능
+  - WORKDIR /var WORKDIR www/html == WORKDIR /var/www/html
+- EXPOSE: Dockerfile의 빌드로 생성된 이미지에서 노출할 포트를 설정, 반드시 이 포트가 호스트의 포트와 바인딩 된느 것은 아니며, 단지 컨테이너의 80번 포트를 사용하는걸 나타냄
+- CMD: 컨테이너가 시작될 때마다 실행할 명령어, Dockerfile에서 한번만 사용 가능
+  - json 배열 형태 ["실행 가능 파일", "명령줄 인자1", "명령줄 인자2", ...] 형태로도 사용 가능
+  - ENTRYPOINT 명령줄 인자로도 사용 가능
+
+### Dockerfile
+```sh
+vi Dockerfile
+
+FROM ubuntu:14.04
+MAINTAINER imjehoon
+LABEL "purpose"="practice"
+RUN apt-get update
+RUN apt-get install apache2 -y
+ADD test.html /var/www/html
+WORKDIR /var/www/html
+RUN ["/bin/bash", "-c", "echo hello >> test2.html"]
+EXPOSE 80
+CMD apachectl -DFOREGROUND
+
+# -t옵션은 생성될 이미지의 이름을 설정 ./ <- 현재 경로
+docker build -t mybuild:0.0 ./   
+docker images
+
+# 생성된 이미지로 컨테이너를 실행 -P옵션은 이미지에 설정된 EXPOSE의 모든 포트를 호스트에 연결하도록 설정
+docker run -d -P --name myserver mybuild:0.0 
+
+# 실제 어떤 포트와 연결 되었는지
+docker port myserver 
+
+# 해당 라벨이 붙은 이미지만 출력
+docker images --filter "label=purpose=practice"
+```
