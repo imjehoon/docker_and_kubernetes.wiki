@@ -55,4 +55,12 @@ docker load -i ubuntu_14.04.tar -- 저장된 이미지를 다시 로드
 docker run -it --name comit_container1 ubuntu:14.04 -- ubuntu로 commit_container1 을 생성함 오타,..
 docker commit comit_container1 my-image-name:0.0 -- my-image-name:0.0 으로 이미지 커밋
 docker tag my-image-name:0.0 imjehoon/my-image-name:0.0
+docker push imjehoon/my-image-name:0.0
+
+-- 팀 저장소 생성후 이미지 올리기
+docker tag my-image-name:0.0 jhlab/my-image-name:0.0  // my-image-name:0.0 에 jhlab/my-image-name:0.0 이라는 태그를 단다
+docker push jhlab/my-image-name:0.0 // push하면 태그로 알아서 repository에 올라가네요 -> 이미지 저장소 자체를 private로 설정 안하면 모든 사람이 읽기 권한을 가짐.( 쓰기는 아닌듯)
 ```
+
+* 웹훅 추가
+  *  저징소에 추가된 새로운 이미지를 각서버에 배포하는 애플리케이션을 작성할때 유용하게 활용할 수 있습니다.
