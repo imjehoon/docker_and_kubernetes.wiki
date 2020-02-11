@@ -89,5 +89,6 @@ Successfully tagged mycache:0.0
 
 ```
 
-### 멀티 스테이지 빌드
-  - 
+### 멀티 스테이지 빌드 (Multi-state build)
+  - 17.05이상 버전에서 이미지의 크기를 줄위이 위한 빌드
+  - 하나의 Dockerfile 안에 여러개의 FROM 이미지를 정의 빌드 완료시 생성될 이미지 크기를 줄이는 역활
