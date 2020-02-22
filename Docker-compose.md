@@ -21,7 +21,7 @@ docker stop $(docker ps -a -q)
 docker rm $(docker ps -a -q)
 ```
 - docker-compose.yml 파일
-```sh
+```yaml
 version: '3.0' # yaml파일 버전 1.2, 2.1, 3.0등이 있음 도커 컴포즈 1.8은 2, 1.10은 3.0 가능하면 최신버전 사용, 릴리즈 페이지에서 확인 가능
 services: # 생성될 컨테이너들을 묶어놓는 단위
   web:  # 생성될 서비스의 이름
@@ -56,8 +56,32 @@ docker-compose -p myproject down
   - -f옵션을 사용하면 파일 위치 지정 가능 ``` docker-compose \ -f /home/xxx/my_compose_file.yml \ up -d ``` -p옵션과 함께 사용 가능  
 - YAML 파일 작성
   - 크게 버전, 서비스, 볼륨, 네트워크 4가지를 정의하는 항목으로 구성되며 가장 많이 사용하는 것은 서비스 정의이며, 볼륨 정의와 네트워크 정의는 서비스로 생성도니 컨테이너에 선택적으로 사용
-  1. 버전 정의
-  2. 서비스 정의
+  1. 버전 정의 - 최신버전 사용하는게 좋음   
+  ```yaml
+  version: '3.0'
+  ```
+  2. 서비스 정의 - 도커 컴포즈로 생성할 컨테이너 옵션 정의. 각 서비스는 컨테이너로 구현되며, 하나의 프로젝트로서 도커 컴포즈에 의해 관리
+    - https://docs.docker.com/compose/compose-file/
+  ```yaml
+  services:
+    my_container_1:
+      image: alicek106/composetest:mysql #컨테이너 생성할때 쓰일 이미지 이름 설정. 포맷은 docker run 과 같음 이미지 없으면 저장소에서 자동으로 내려받음.
+      links: # docker run --link와 같으며 다른 서비스에 서비스명으로 접근 하도록 설정
+        - my_container_2
+        - redis
+      environment: # docker run --evn -e 옵션과 동일. 서비스의 컨테이너 내부에서 사용할 환경변수 지정하며, 딕셔너리나 배열 형태 가능
+        - MYSQL_ROOT_PASSWORD=mypassword
+        - MYSQL_DATABASE_NAME=mydb
+      command: apachectl -DFOREGROUND # 컨테이너가 실행될때 수행할 명령어 docker run 명령어의 마지막에 붙는 커맨드와 동일, Dockerfile RUN과 같은 형태 사용 가능 [ apachectl, -DFOREGROUND]
+      depends_no: # 특정 컨테이너에 대한 의존 관계를 나타냄, 이항목에 명시된 컨테이너가 먼저 생성되고 실행
+        - mysql # my_container_1보다 mysql이 먼저 생성 및 실행, links와 차이점은 서비스 이름만으로 접근 할 수 있다는 점이 다름   
+    my_container_2:
+      image: ...
+  ```
+```sh
+# 특정 서비스의 컨테이너만 생성하되 의존성 없는 컨테이너 생성하려면
+docker-compose up --no-deps web
+```
 
 
 
