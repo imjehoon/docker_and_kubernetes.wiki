@@ -75,6 +75,15 @@ docker-compose -p myproject down
       command: apachectl -DFOREGROUND # 컨테이너가 실행될때 수행할 명령어 docker run 명령어의 마지막에 붙는 커맨드와 동일, Dockerfile RUN과 같은 형태 사용 가능 [ apachectl, -DFOREGROUND]
       depends_no: # 특정 컨테이너에 대한 의존 관계를 나타냄, 이항목에 명시된 컨테이너가 먼저 생성되고 실행
         - mysql # my_container_1보다 mysql이 먼저 생성 및 실행, links와 차이점은 서비스 이름만으로 접근 할 수 있다는 점이 다름   
+      entrypoint: # https://docs.docker.com/compose/compose-file/#entrypoint 초기화 스크립트 등을 지정할 수 있다.
+      ports: # docker run -p 와 같으며 서비스의 컨테이너를 개방할 포트 설정. ( 단일 호스트 환경에서 80:80과 같이 호스트의 특정 포트를 컨테이너에 연결하면 scale 명령어로 컨테이너 증가 불가)
+        - "8080" # https://docs.docker.com/compose/compose-file/#ports
+        - "8081-8005"
+        - "80:80"
+      build: ./composetest # 정의된 도커파일에서 이미지를 빌드해 서비스의 컨테이너를 생성하도록 설정 ./composetest디렉터리에 저장된 도커파일로 이미지빌드 
+      extends: # 다른 compose 파일 상속가능
+        file: #상속받을 파일
+        service: #파일안에 상속 받을 서비스
     my_container_2:
       image: ...
   ```
