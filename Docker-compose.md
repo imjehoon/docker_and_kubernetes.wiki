@@ -92,5 +92,57 @@ docker-compose -p myproject down
 docker-compose up --no-deps web
 ```
 
+### 네트워크 정의
+- driver: 기본적으로 브리지 타입의 네트워크를 생성. yaml파일에서 driver항목을 정의해 다른 네트워크를 사용하도록 설정 가능 ( overlay타입 네트워크는 스웜모드나 주키퍼를 사용하는 환경이어야만 생성 가능 )
+```yaml
+version: '3.0'
+services:
+  myservice:
+    image: nginx
+    networks:
+      - mynetwork
+networks:
+  mynetwork:
+    driver: overlay
+    driver_opts:
+      subnet: "255.255.255.0"
+      IPAdress: "10.0.0.2"
+```
+
+- ipam: IPAM(IP Address Manager) subnet, ip 범위 등을 설정 할 수 있다. driver항목은 IPAM을 지원하는 드라이버 이름 입력
+```yaml
+version: '3.0'
+services:
+  myservice:
+    image: nginx
+    networks:
+      - mynetwork
+networks:
+  ipam:
+    driver: mydriver
+    config:
+      subnet: 172.20.0.0/16
+      ip_range: 172.20.5.0/24
+      getway: 172.20.5.1  
+```
+
+- external: yaml 파일을 통해 프로젝트를 생성할 때마다 네트워크를 생성하는 것이 아닌, 기존의 네트워크를 사용하도록 설정
+
+### 볼륨 정의
+- driver: 볼륨 생성할때 사용할 드라이버 설정
+- external: 외부 기존 볼륨을 사용하도록 설정 가능
+
+### 파일 검증
+```sh
+docker-compose config
+``` 
+
+***
+
+### 도커 스웜 모드와 함께 사용하기
+- stack: yaml파일에서 생성된 컨테이너의 묶음으로서 yaml 파일로 스택을 생성하면 정의된 서비스가 스웜 모드의 클러스에서 일괄적으로 생성됨.  
+즉 yaml파일에 정의된 서비스가 스웜 모드의 서비스로 변환된 것. docker-compose가 아니라 docker stack으로 제어 가능
+
+ 
 
 
