@@ -141,8 +141,26 @@ docker-compose config
 
 ### 도커 스웜 모드와 함께 사용하기
 - stack: yaml파일에서 생성된 컨테이너의 묶음으로서 yaml 파일로 스택을 생성하면 정의된 서비스가 스웜 모드의 클러스에서 일괄적으로 생성됨.  
-즉 yaml파일에 정의된 서비스가 스웜 모드의 서비스로 변환된 것. docker-compose가 아니라 docker stack으로 제어 가능
+즉 yaml파일에 정의된 서비스가 스웜 모드의 서비스로 변환된 것. docker-compose가 아니라 docker stack으로 제어 가능  
+links나 depends_on과 같이 의존성 정의하는 항목 사용 불가.  
+도커 컴포즈의 네트워크와 다르게 스택의 네트워크는 기본적으로 오버레이 네트워크 속성
 
+```sh
+# --config-file or -c로 파일 지정
+docker stack deploy -c docker-compose.yml mystack
+
+# stack 확인
+docker stack ls
+docker stack ps mystack
+
+docker service ls
+docker stack services mystack
+
+# scale up
+docker service scale mystack_web=2
+# delete
+docker stack rm mystack
+```
  
 
 
